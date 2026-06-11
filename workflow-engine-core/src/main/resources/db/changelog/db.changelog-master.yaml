@@ -1,0 +1,5 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/V1-create-workflow-schema.yaml
+  - include:
+      file: db/changelog/V2-add-task-type.yaml

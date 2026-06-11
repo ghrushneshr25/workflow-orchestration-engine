@@ -1,0 +1,8 @@
+{
+    "yaml.validate": true,
+    "java.compile.nullAnalysis.mode": "disabled",
+    
+    "yaml.schemaStore.enable": false,
+    "java.configuration.updateBuildConfiguration": "interactive"
+
+}

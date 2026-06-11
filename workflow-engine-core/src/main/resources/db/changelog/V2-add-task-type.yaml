@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 2
+      author: ghrushnesh
+
+      changes:
+        - addColumn:
+            tableName: workflow_tasks
+            columns:
+              - column:
+                  name: type
+                  type: VARCHAR(100)
+                  defaultValue: ACTION
+                  constraints:
+                    nullable: false

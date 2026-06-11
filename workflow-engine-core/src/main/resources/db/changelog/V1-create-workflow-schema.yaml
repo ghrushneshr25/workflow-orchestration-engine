@@ -1,0 +1,128 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: ghrushnesh
+
+      changes:
+
+        - createTable:
+            tableName: workflows
+
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: status
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+
+        - createTable:
+            tableName: workflow_tasks
+
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: workflow_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: sequence_number
+                  type: INT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: status
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            constraintName: fk_workflow
+            baseTableName: workflow_tasks
+            baseColumnNames: workflow_id
+            referencedTableName: workflows
+            referencedColumnNames: id
+            onDelete: CASCADE
+
+        - createIndex:
+            indexName: idx_workflows_status
+            tableName: workflows
+
+            columns:
+              - column:
+                  name: status
+
+        - createIndex:
+            indexName: idx_workflows_name
+            tableName: workflows
+
+            columns:
+              - column:
+                  name: name
+
+        - createIndex:
+            indexName: idx_workflows_created_at
+            tableName: workflows
+
+            columns:
+              - column:
+                  name: created_at
+
+        - createIndex:
+            indexName: idx_workflows_updated_at
+            tableName: workflows
+
+            columns:
+              - column:
+                  name: updated_at

@@ -1,0 +1,7 @@
+target/
+.idea/
+*.iml
+logs/
+.env
+.DS_Store
+questions.md

@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Workflow Engine",
+            "request": "launch",
+            "mainClass": "com.ghrushneshr25.workflow.engine.WorkflowEngineCoreApplication",
+            "projectName": "workflow-engine-core",
+            "cwd": "${workspaceFolder}/workflow-engine-core",
+            "envFile": "${workspaceFolder}/.env",
+            "preLaunchTask": "prepare-environment"
+        }
+    ]
+}

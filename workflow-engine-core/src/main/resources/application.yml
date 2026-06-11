@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: workflow-engine-core
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/workflow_engine
+    username: workflow_user
+    password: workflow_password
+    driver-class-name: org.postgresql.Driver
+  
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+
+security:
+  jwt:
+    secret: RZNSk2NcDjF7jroVXqtdTVBXr7cPlf1dOIEaRPh2n0QVvszzuDVZiSvfLvnWViATly4LQkeyFBs29vDPNPDR0x
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+
+
